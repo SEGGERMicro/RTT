@@ -175,13 +175,13 @@ Purpose : Default configuration for RTT.
                                                     "msr   primask, r1  \n\t"                         \
                                                     : "=r" (_SEGGER_RTT__LockState)                                \
                                                     :                                                 \
-                                                    : "r1", "cc"                                      \
+                                                    : "r1", "cc", "memory"                            \
                                                     );
 
       #define SEGGER_RTT_UNLOCK()   __asm volatile ("msr   primask, %0  \n\t"                         \
                                                     :                                                 \
                                                     : "r" (_SEGGER_RTT__LockState)                                 \
-                                                    :                                                 \
+                                                    : "memory"                                        \
                                                     );                                                \
                                   }
     #elif (defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__) || defined(__ARM_ARCH_8M_MAIN__) || defined(__ARM_ARCH_8_1M_MAIN__))
@@ -195,13 +195,13 @@ Purpose : Default configuration for RTT.
                                                     "msr   basepri, r1  \n\t"                         \
                                                     : "=r" (_SEGGER_RTT__LockState)                                \
                                                     : "i"(SEGGER_RTT_MAX_INTERRUPT_PRIORITY)          \
-                                                    : "r1", "cc"                                      \
+                                                    : "r1", "cc", "memory"                            \
                                                     );
 
       #define SEGGER_RTT_UNLOCK()   __asm volatile ("msr   basepri, %0  \n\t"                         \
                                                     :                                                 \
                                                     : "r" (_SEGGER_RTT__LockState)                                 \
-                                                    :                                                 \
+                                                    : "memory"                                        \
                                                     );                                                \
                                   }
 
@@ -214,7 +214,7 @@ Purpose : Default configuration for RTT.
                                                    "msr CPSR_c, r1 \n\t"         \
                                                    : "=r" (_SEGGER_RTT__LockState)            \
                                                    :                             \
-                                                   : "r1", "cc"                  \
+                                                   : "r1", "cc", "memory"        \
                                                    );
 
       #define SEGGER_RTT_UNLOCK() __asm volatile ("mov r0, %0 \n\t"              \
@@ -225,7 +225,7 @@ Purpose : Default configuration for RTT.
                                                   "msr CPSR_c, r1 \n\t"          \
                                                   :                              \
                                                   : "r" (_SEGGER_RTT__LockState)              \
-                                                  : "r0", "r1", "cc"             \
+                                                  : "r0", "r1", "cc", "memory"   \
                                                   );                             \
                               }
     #elif defined(__riscv) || defined(__riscv_xlen)
@@ -236,7 +236,7 @@ Purpose : Default configuration for RTT.
                                                    "andi  %0, %0,  8   \n\t"     \
                                                    : "=r" (_SEGGER_RTT__LockState)            \
                                                    :                             \
-                                                   :                             \
+                                                   : "memory"                    \
                                                   );
 
     #define SEGGER_RTT_UNLOCK()    __asm volatile ("csrr  a1, mstatus  \n\t"     \
@@ -244,7 +244,7 @@ Purpose : Default configuration for RTT.
                                                    "csrs  mstatus, %0  \n\t"     \
                                                    :                             \
                                                    : "r"  (_SEGGER_RTT__LockState)            \
-                                                   : "a1"                        \
+                                                   : "a1", "memory"              \
                                                   );                             \
                                  }
     #endif
@@ -293,7 +293,7 @@ Purpose : Default configuration for RTT.
                                                    "msr CPSR_c, r1 \n\t"                              \
                                                    : "=r" (_SEGGER_RTT__LockState)                                 \
                                                    :                                                  \
-                                                   : "r1", "cc"                                       \
+                                                   : "r1", "cc", "memory"                             \
                                                    );
 
       #define SEGGER_RTT_UNLOCK() __asm volatile ("mov r0, %0 \n\t"                                   \
@@ -304,7 +304,7 @@ Purpose : Default configuration for RTT.
                                                   "msr CPSR_c, r1 \n\t"                               \
                                                   :                                                   \
                                                   : "r" (_SEGGER_RTT__LockState)                                   \
-                                                  : "r0", "r1", "cc"                                  \
+                                                  : "r0", "r1", "cc", "memory"                        \
                                                   );                                                  \
                               }
     #endif
